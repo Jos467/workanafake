@@ -4,8 +4,9 @@ import Navbar from "@/app/dashboard/Navbar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-export default async function ProjectDetailPage({ params }: { params: { id: string } }) {
-  const project = await getProjectById(params.id);
+export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const project = await getProjectById(id);
   if (!project) notFound();
   const session = await auth();
 
